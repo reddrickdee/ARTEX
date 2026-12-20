@@ -1,0 +1,3 @@
+{
+  "install": "if ! command -v shellcheck >/dev/null 2>&1 || ! command -v psql >/dev/null 2>&1; then sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends shellcheck postgresql-client; fi && go mod download && if [ ! -d web/node_modules ] || [ web/package-lock.json -nt web/node_modules ]; then (cd web && npm ci --no-audit --no-fund); fi"
+}
